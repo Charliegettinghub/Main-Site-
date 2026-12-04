@@ -895,7 +895,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   margin-bottom: 3rem;
 }
 @media (min-width: 800px) {
-  .price-grid { grid-template-columns: repeat(3, 1fr); }
+  .price-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 .price-card {
