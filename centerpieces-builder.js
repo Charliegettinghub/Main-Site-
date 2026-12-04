@@ -595,6 +595,11 @@ async function downloadPdf() {
       format: [paper.w, paper.h],
       orientation: plan.orientation,
     });
+    // Ask PDF viewers to default the print dialog to 100% instead of
+    // shrinking the page to fit the printable area (~94% on Letter).
+    // Acrobat honours this; Preview and browser viewers may still need the
+    // scale set by hand, which the "How to print" guide covers.
+    doc.viewerPreferences({ PrintScaling: "None" });
     const canvas = document.createElement("canvas");
     const pages = Math.ceil(numbers.length / plan.perSheet);
 
