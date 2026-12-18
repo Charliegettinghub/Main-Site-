@@ -1276,8 +1276,8 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   margin-top: 2.5rem;
 }
 @media (min-width: 700px) {
-  .contact__grid { grid-template-columns: repeat(2, 1fr); }
-  .contact__link--feature { grid-column: span 2; }
+  .contact__grid { grid-template-columns: repeat(3, 1fr); }
+  .contact__link--feature { grid-column: span 3; }
 }
 
 .contact__link {

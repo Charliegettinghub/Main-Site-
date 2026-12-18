@@ -258,7 +258,12 @@ document.querySelectorAll(".print-carousel").forEach((carousel) => {
   const nextBtn = carousel.querySelector(".print-carousel__arrow--next");
   const dotsContainer = carousel.querySelector(".print-carousel__dots");
 
-  if (slides.length < 2) return;
+  if (slides.length < 2) {
+    // One photo: no arrows or dots, just size the box to the photo.
+    if (slides[0] && slides[0].dataset.aspect) carousel.style.aspectRatio = slides[0].dataset.aspect;
+    [prevBtn, nextBtn, dotsContainer].forEach((el) => el && (el.hidden = true));
+    return;
+  }
 
   track.tabIndex = 0;
 
