@@ -384,6 +384,50 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 }
 .about__intro + .about__intro { margin-top: 1em; }
 
+.about__faves {
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-strong);
+  max-width: 46ch;
+}
+.about__faves-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.about__faves-list li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.7rem 0 0.7rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.about__faves-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.2rem;
+  width: 0.7rem;
+  height: 1px;
+  background: var(--accent);
+}
+.about__faves-list span {
+  color: var(--ink-0);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.about__faves-list em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
 .timeline__item {
   position: relative;
   display: grid;
