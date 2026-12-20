@@ -716,13 +716,6 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   font-weight: 500;
   line-height: 1.3;
 }
-.print-tile__spec {
-  display: block;
-  margin-top: 0.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: var(--accent);
-}
 
 /* Print viewer (opens when a tile is tapped) */
 
@@ -799,12 +792,6 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   font-weight: 500;
   margin-bottom: 0.3rem;
   padding-right: 2.5rem;
-}
-.print-viewer__spec {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--accent);
-  margin-bottom: 0.9rem;
 }
 .print-viewer__body p {
   color: var(--ink-1);

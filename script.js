@@ -54,7 +54,6 @@ const printViewer = document.getElementById("printViewer");
 if (printViewer) {
   const mediaEl = printViewer.querySelector(".print-viewer__media");
   const titleEl = printViewer.querySelector(".print-viewer__title");
-  const specEl = printViewer.querySelector(".print-viewer__spec");
   const bodyEl = printViewer.querySelector(".print-viewer__body");
   let slides = [];
   let dots = [];
@@ -141,7 +140,6 @@ if (printViewer) {
     lastFocused = document.activeElement;
     const detail = item.querySelector(".print-item__detail");
     titleEl.textContent = item.querySelector(".print-tile__title").textContent;
-    specEl.textContent = item.querySelector(".print-tile__spec").textContent;
     bodyEl.innerHTML = "";
     detail.querySelectorAll(":scope > p").forEach((p) => bodyEl.appendChild(p.cloneNode(true)));
     buildMedia(detail);
