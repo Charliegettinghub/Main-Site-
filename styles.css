@@ -1072,6 +1072,120 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 
 .lightbox-source { display: none; }
 
+/* ---------------- Shop: pipe & drape crowns ---------------- */
+
+.shop__title {
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.15;
+  scroll-margin-top: 7rem;
+}
+.shop__title + .section__sub { margin-top: 0.5rem; }
+
+.crown {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: 5rem;
+  background: var(--bg-1);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.crown__compare {
+  --pos: 58%;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.crown__compare > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.crown__before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+
+.crown__label {
+  position: absolute;
+  bottom: 1rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 3px;
+  background: rgba(20, 21, 23, 0.82);
+  color: var(--ink-0);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+.crown__label--before { left: 1rem; }
+.crown__label--after { right: 1rem; }
+
+.crown__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink-0);
+  pointer-events: none;
+}
+.crown__handle::after {
+  content: "‹ ›";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--ink-0);
+  color: var(--bg-0);
+  font-size: 1.15rem;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+/* Invisible native slider on top: gives drag, touch and arrow keys. */
+.crown__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.crown__compare:has(.crown__range:focus-visible) .crown__handle::after {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.crown__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.75rem;
+}
+.crown__info p {
+  margin: 0.6rem 0 1.5rem;
+  color: var(--ink-1);
+}
+.crown__render {
+  align-self: center;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin: 0.5rem 0 2rem;
+}
+@media (min-width: 900px) {
+  .crown { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .crown__info { padding: 2rem; }
+  .crown__render { max-width: 230px; margin: auto; }
+}
+
 /* ---------------- Lightbox ---------------- */
 
 .lightbox {

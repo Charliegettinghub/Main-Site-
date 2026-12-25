@@ -335,3 +335,11 @@ document.querySelectorAll(".print-carousel").forEach((carousel) => {
     { passive: true }
   );
 });
+
+// Shop: drag to compare the backdrop with and without crowns
+document.querySelectorAll("[data-compare]").forEach((compare) => {
+  const range = compare.querySelector("input[type=range]");
+  const update = () => compare.style.setProperty("--pos", `${range.value}%`);
+  range.addEventListener("input", update);
+  update();
+});
