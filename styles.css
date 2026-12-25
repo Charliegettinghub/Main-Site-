@@ -232,15 +232,23 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   font-size: clamp(2.75rem, 6.4vw, 5.75rem);
   line-height: 0.96;
   letter-spacing: -0.01em;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1rem;
 }
 .hero__name em {
   font-style: italic;
   color: var(--accent);
 }
 
+.hero__roles {
+  margin: 0 auto 1.75rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
 .hero__tagline {
   max-width: 42ch;
+  text-wrap: balance;
   margin: 0 auto 2.25rem;
   font-size: clamp(1.05rem, 1.6vw, 1.3rem);
   color: var(--ink-1);
