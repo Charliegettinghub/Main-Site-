@@ -1188,22 +1188,35 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 
 .crown-more { margin: 1.5rem 0 0; }
 
-/* "See more" popup: one comparison at a time, controls below the photo so
-   they stay clear of the drag handle. */
-.crown-viewer .lightbox__dialog { max-width: min(1080px, 112vh); }
-.crown-viewer .crown__compare { width: 100%; }
-.crown-viewer .crown__compare[hidden] { display: none; }
-.crown-viewer__nav {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
+/* "See more" popup: every before/after in view at once, one set per row. */
+.crown-viewer .lightbox__dialog {
+  max-width: min(1200px, 122vh);
+  margin-top: 2.75rem;
 }
-.crown-viewer__nav .lightbox__arrow {
-  position: static;
-  transform: none;
-  background: var(--bg-1);
+.crown-pairs {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  max-height: calc(92vh - 3.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
-.crown-viewer__nav .lightbox__arrow:hover { background: var(--accent-fill); }
+.crown-pairs__photo {
+  position: relative;
+  margin: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.crown-pairs__photo:nth-child(3) { margin-top: 1rem; }
+.crown-pairs__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 700px) {
+  .crown-pairs { grid-template-columns: 1fr 1fr; }
+  .crown-pairs__photo:nth-child(n + 3) { margin-top: 0.75rem; }
+}
 
 /* ---------------- Lightbox ---------------- */
 
