@@ -1188,33 +1188,54 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 
 .crown-more { margin: 1.5rem 0 0; }
 
-/* "See more" popup: every before/after in view at once, one set per row. */
+/* "See more" popup: all four photos always fit on screen, no scrolling.
+   Width is worked out from the free height so the rows can never run off. */
+.crown-viewer {
+  --free: calc(92vh - 5.5rem); /* screen minus padding, close button, gaps */
+  --rows: 4;
+  --cols: 1;
+  --ratio: 2.1;
+}
+@supports (height: 1dvh) {
+  .crown-viewer { --free: calc(92dvh - 5.5rem); }
+}
 .crown-viewer .lightbox__dialog {
-  max-width: min(1200px, 122vh);
+  width: min(100%, 1200px, calc(var(--free) / var(--rows) * var(--ratio) * var(--cols)));
+  max-width: none;
   margin-top: 2.75rem;
 }
 .crown-pairs {
   display: grid;
-  gap: 0.5rem;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 0.4rem;
   width: 100%;
-  max-height: calc(92vh - 3.5rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
 }
 .crown-pairs__photo {
   position: relative;
   margin: 0;
+  aspect-ratio: var(--ratio);
   border-radius: 6px;
   overflow: hidden;
 }
-.crown-pairs__photo:nth-child(3) { margin-top: 1rem; }
+.crown-pairs__photo:nth-child(3) { margin-top: 0.75rem; }
 .crown-pairs__photo img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
 }
-@media (min-width: 700px) {
-  .crown-pairs { grid-template-columns: 1fr 1fr; }
+.crown-pairs .crown__label {
+  bottom: 0.5rem;
+  left: 0.5rem;
+}
+/* Before and after side by side, one set per row. */
+@media (min-width: 600px), (orientation: landscape) {
+  .crown-viewer {
+    --rows: 2;
+    --cols: 2;
+    --ratio: 1.5;
+  }
   .crown-pairs__photo:nth-child(n + 3) { margin-top: 0.75rem; }
 }
 
