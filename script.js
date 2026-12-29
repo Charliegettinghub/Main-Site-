@@ -343,3 +343,55 @@ document.querySelectorAll("[data-compare]").forEach((compare) => {
   range.addEventListener("input", update);
   update();
 });
+
+// Shop: "see more" popup with extra crown comparisons
+const crownsBtn = document.getElementById("crownsMoreBtn");
+const crownsBox = document.getElementById("crownsLightbox");
+if (crownsBtn && crownsBox) {
+  const examples = Array.from(crownsBox.querySelectorAll("[data-compare]"));
+  const dotsEl = crownsBox.querySelector(".lightbox__dots");
+  let index = 0;
+
+  const dots = examples.map((_, i) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "lightbox__dot";
+    dot.setAttribute("role", "tab");
+    dot.setAttribute("aria-label", `Example ${i + 1} of ${examples.length}`);
+    dot.addEventListener("click", () => show(i));
+    dotsEl.appendChild(dot);
+    return dot;
+  });
+
+  function show(i) {
+    index = (i + examples.length) % examples.length;
+    examples.forEach((el, e) => (el.hidden = e !== index));
+    dots.forEach((dot, d) => {
+      dot.classList.toggle("is-active", d === index);
+      dot.setAttribute("aria-selected", d === index);
+    });
+  }
+
+  function close() {
+    crownsBox.hidden = true;
+    document.body.style.overflow = "";
+    crownsBtn.focus();
+  }
+
+  crownsBtn.addEventListener("click", () => {
+    show(0);
+    crownsBox.hidden = false;
+    document.body.style.overflow = "hidden";
+    crownsBox.querySelector(".lightbox__close").focus();
+  });
+  crownsBox.querySelectorAll("[data-crowns-step]").forEach((btn) => {
+    btn.addEventListener("click", () => show(index + Number(btn.dataset.crownsStep)));
+  });
+  crownsBox.querySelectorAll("[data-crowns-close]").forEach((el) => {
+    el.addEventListener("click", close);
+  });
+  // Left/right stay with the comparison slider, so only Escape is handled here.
+  document.addEventListener("keydown", (e) => {
+    if (!crownsBox.hidden && e.key === "Escape") close();
+  });
+}

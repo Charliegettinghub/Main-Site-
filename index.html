@@ -466,6 +466,11 @@
         <a class="btn btn--fill" href="#contact">Get a quote</a>
       </div>
     </div>
+
+    <button class="gallery-trigger crown-more reveal" id="crownsMoreBtn" type="button">
+      <span>Click here to see more before and afters</span>
+      <span class="gallery-trigger__arrow" aria-hidden="true">↗</span>
+    </button>
   </section>
 
   <!-- STAFF -->
@@ -548,6 +553,36 @@
       <button class="lightbox__arrow lightbox__arrow--next" type="button" aria-label="Next photo">›</button>
     </div>
     <div class="lightbox__dots" role="tablist" aria-label="Photo navigation"></div>
+  </div>
+</div>
+
+<div class="lightbox crown-viewer" id="crownsLightbox" hidden>
+  <div class="lightbox__backdrop" data-crowns-close></div>
+  <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-label="More crown before and afters">
+    <button class="lightbox__close" type="button" aria-label="Close" data-crowns-close>&times;</button>
+    <div class="lightbox__stage">
+      <div class="crown__compare" data-compare>
+        <img src="assets/shop/crown-stage-after.jpg" width="1560" height="1040" alt="With crowns: black drape running clean across the back of a stage, no poles showing" loading="lazy">
+        <img class="crown__before" src="assets/shop/crown-stage-before.jpg" width="1560" height="1040" alt="Without crowns: a silver pole showing at each end of the drape behind a stage" loading="lazy">
+        <span class="crown__label crown__label--before" aria-hidden="true">Without</span>
+        <span class="crown__label crown__label--after" aria-hidden="true">With crowns</span>
+        <span class="crown__handle" aria-hidden="true"></span>
+        <input class="crown__range" type="range" min="0" max="100" value="50" aria-label="Compare the backdrop without and with crowns">
+      </div>
+      <div class="crown__compare" data-compare hidden>
+        <img src="assets/shop/crown-hall-after.jpg" width="1380" height="920" alt="With crowns: a long wall of black drape behind screens and seating, no poles showing" loading="lazy">
+        <img class="crown__before" src="assets/shop/crown-hall-before.jpg" width="1380" height="920" alt="Without crowns: silver poles showing between every section of a long wall of black drape" loading="lazy">
+        <span class="crown__label crown__label--before" aria-hidden="true">Without</span>
+        <span class="crown__label crown__label--after" aria-hidden="true">With crowns</span>
+        <span class="crown__handle" aria-hidden="true"></span>
+        <input class="crown__range" type="range" min="0" max="100" value="50" aria-label="Compare the backdrop without and with crowns">
+      </div>
+    </div>
+    <div class="crown-viewer__nav">
+      <button class="lightbox__arrow" type="button" aria-label="Previous example" data-crowns-step="-1">‹</button>
+      <div class="lightbox__dots" role="tablist" aria-label="Example navigation"></div>
+      <button class="lightbox__arrow" type="button" aria-label="Next example" data-crowns-step="1">›</button>
+    </div>
   </div>
 </div>
 
