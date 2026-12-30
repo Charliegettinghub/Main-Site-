@@ -960,7 +960,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .crown {
   display: grid;
   grid-template-columns: 1fr;
-  margin-top: 5rem;
+  margin-top: 3.5rem;
   background: var(--bg-1);
   border-radius: 10px;
   box-shadow: var(--shadow-lg);
@@ -968,21 +968,22 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 }
 
 .crown--first {
-  margin-top: 2.5rem;
+  margin-top: 1.75rem;
   scroll-margin-top: 7rem;
 }
 .crown__photo {
   display: block;
   width: 100%;
   height: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: 50% 15%;
 }
 
 .crown__compare {
   --pos: 58%;
   position: relative;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 .crown__compare > img {
@@ -991,6 +992,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 75%;
 }
 .crown__before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 
@@ -1054,27 +1056,34 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 1.75rem;
+  padding: 1.35rem;
 }
 .crown__info p {
-  margin: 0.6rem 0 1.5rem;
+  margin: 0.45rem 0 1.1rem;
   color: var(--ink-1);
 }
 .crown__render {
   align-self: center;
   width: 100%;
-  max-width: 260px;
+  max-width: 170px;
   height: auto;
-  margin: 0.5rem 0 2rem;
+  margin: 0.25rem 0 1.25rem;
 }
 @media (min-width: 900px) {
-  .crown { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
-  .crown__info { padding: 1.75rem; }
-  .crown__render { max-width: 210px; margin: auto; }
+  .crown { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); }
+  .crown__info { padding: 1.5rem; }
+  .crown__render { max-width: 165px; margin: auto; padding-bottom: 0.75rem; }
+  /* 16:9 at minimum, but grows to fill the card if the text runs taller. */
+  .crown__compare { aspect-ratio: auto; }
+  .crown__compare::before {
+    content: "";
+    display: block;
+    padding-top: 56.25%;
+  }
 }
 
-.crown-more { margin: 1.5rem 0 0; }
-.crown-more--spaced { margin-bottom: 3rem; }
+.crown-more { margin: 1rem 0 0; }
+.crown-more--spaced { margin-bottom: 2rem; }
 
 /* "See more" popup: one before/after pair. Side by side, or stacked on
    phones so each photo keeps the full width. Sized to always fit the screen. */
