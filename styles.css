@@ -774,9 +774,6 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 }
 @media (min-width: 800px) {
   .print-cards { grid-template-columns: 1fr 1fr; }
-  .print-item--model:first-child { grid-column: 1 / -1; }
-  .print-item--model:first-child .print-tile { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
-  .print-item--model:first-child .print-tile__thumb { aspect-ratio: 2 / 1; }
   .print-library { grid-template-columns: repeat(4, 1fr); }
 }
 
