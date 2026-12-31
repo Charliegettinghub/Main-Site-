@@ -1058,6 +1058,17 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   align-items: flex-start;
   padding: 1.35rem;
 }
+.crown__price {
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-1);
+}
+.crown__price strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent);
+}
 .crown__info p {
   margin: 0.45rem 0 1.1rem;
   color: var(--ink-1);
